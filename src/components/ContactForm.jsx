@@ -20,7 +20,7 @@ export default function ContactForm({ onAddContact }) {
         name="name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        pattern="^[a-zA-Zа-яА-Я]+(([' -][a-zA-Zа-яА-Я ])?[a-zA-Zа-яА-Я]*)*$"
+        pattern="^[a-zA-Zа-яА-Я]+(([' \-][a-zA-Zа-яА-Я ])?[a-zA-Zа-яА-Я]*)*$"
         required
         placeholder="Name"
       />
@@ -30,7 +30,7 @@ export default function ContactForm({ onAddContact }) {
         name="number"
         value={number}
         onChange={(e) => setNumber(e.target.value)}
-        pattern="\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}"
+        pattern="\+?\d{1,4}?[\-.\s]?\(?\d{1,3}?\)?[\-.\s]?\d{1,4}[\-.\s]?\d{1,4}[\-.\s]?\d{1,9}"
         required
         placeholder="Number"
       />

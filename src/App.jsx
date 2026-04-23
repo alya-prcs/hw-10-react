@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { nanoid } from "nanoid";
 
 import ContactForm from "./components/ContactForm";
@@ -6,14 +6,23 @@ import Filter from "./components/Filter";
 import ContactList from "./components/ContactList";
 
 export default function App() {
-  const [contacts, setContacts] = useState([
-    { id: "id-1", name: "Rosie Simpson", number: "459-12-56" },
-    { id: "id-2", name: "Hermione Kline", number: "443-89-12" },
-  ]);
-
+  const [contacts, setContacts] = useState([]);
   const [filter, setFilter] = useState("");
 
-  // ➕ Додати контакт
+  useEffect(() => {
+    const savedContacts = localStorage.getItem("contacts");
+
+    if (savedContacts) {
+      setContacts(JSON.parse(savedContacts));
+    }
+  }, []);
+
+  
+  useEffect(() => {
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+  }, [contacts]);
+
+
   const addContact = (name, number) => {
     const normalizedName = name.toLowerCase();
 
@@ -35,12 +44,11 @@ export default function App() {
     setContacts((prev) => [...prev, newContact]);
   };
 
-  // ❌ Видалити контакт
+
   const deleteContact = (id) => {
     setContacts((prev) => prev.filter((contact) => contact.id !== id));
   };
 
-  // 🔍 Фільтр
   const handleFilterChange = (e) => {
     setFilter(e.target.value);
   };
